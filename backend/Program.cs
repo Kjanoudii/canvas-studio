@@ -32,6 +32,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<CanvasStudio.Services.TokenService>();
 
 builder.Services.AddCors(opt =>
     opt.AddDefaultPolicy(p => p
