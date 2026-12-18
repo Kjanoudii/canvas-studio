@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Fonts ───────────────────────────────────────────────── */
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-funnel-sans), system-ui, sans-serif;
+
+  /* ── Palette ─────────────────────────────────────────────── */
+  --color-canvas-50:  #F8F7F4;
+  --color-canvas-100: #EFEDE8;
+  --color-canvas-200: #DDD9D1;
+  --color-canvas-300: #C4BEB3;
+  --color-canvas-400: #A49D92;
+  --color-canvas-500: #857D71;
+  --color-canvas-600: #6B6358;
+  --color-canvas-700: #524C42;
+  --color-canvas-800: #38332B;
+  --color-canvas-900: #1E1B16;
+  --color-canvas-950: #100F0C;
+
+  --color-accent-400: #C9873D;
+  --color-accent-500: #B8721F;
+  --color-accent-600: #9A5E12;
+
+  /* ── Semantic tokens ─────────────────────────────────────── */
+  --color-background:  var(--color-canvas-50);
+  --color-surface:     var(--color-canvas-100);
+  --color-border:      var(--color-canvas-200);
+  --color-text:        var(--color-canvas-900);
+  --color-text-muted:  var(--color-canvas-500);
+  --color-accent:      var(--color-accent-500);
+}
+
+/* ── Base ────────────────────────────────────────────────────── */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
