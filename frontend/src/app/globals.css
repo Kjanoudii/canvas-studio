@@ -4,6 +4,7 @@
   /* ── Fonts ───────────────────────────────────────────────── */
   --font-display: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-funnel-sans), system-ui, sans-serif;
+  --font-ui: var(--font-funnel-sans), system-ui, sans-serif;
 
   /* ── Palette ─────────────────────────────────────────────── */
   --color-canvas-50:  #F8F7F4;
@@ -23,12 +24,33 @@
   --color-accent-600: #9A5E12;
 
   /* ── Semantic tokens ─────────────────────────────────────── */
-  --color-background:  var(--color-canvas-50);
-  --color-surface:     var(--color-canvas-100);
-  --color-border:      var(--color-canvas-200);
-  --color-text:        var(--color-canvas-900);
-  --color-text-muted:  var(--color-canvas-500);
-  --color-accent:      var(--color-accent-500);
+  --color-background: var(--color-canvas-50);
+  --color-surface:    var(--color-canvas-100);
+  --color-border:     var(--color-canvas-200);
+  --color-text:       var(--color-canvas-900);
+  --color-text-muted: var(--color-canvas-500);
+  --color-accent:     var(--color-accent-500);
+
+  /* ── Admin utility tokens ────────────────────────────────── */
+  --color-ink:      var(--color-canvas-900);
+  --color-page:     var(--color-canvas-50);
+  --color-sunken:   var(--color-canvas-100);
+  --color-olive-ui: var(--color-canvas-500);
+  --color-brand:    var(--color-canvas-700);
+  --color-warning:  #C98E14;
+  --color-danger:   #B3261E;
+  --color-info:     #3F6764;
+  --color-success:  #4A7C59;
+
+  /* ── Border radii ────────────────────────────────────────── */
+  --radius-card:  12px;
+  --radius-inner: 8px;
+  --radius-tight: 6px;
+  --radius-mark:  4px;
+  --radius-panel: 20px;
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow-card: 0px 8px 20px -6px rgba(27,25,21,0.05),0px 1px 2px 0px rgba(27,25,21,0.04);
 }
 
 /* ── Base ────────────────────────────────────────────────────── */
@@ -41,3 +63,11 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
 }
+
+/* ── Admin utility classes ───────────────────────────────────── */
+.rounded-card  { border-radius: var(--radius-card); }
+.rounded-inner { border-radius: var(--radius-inner); }
+.rounded-tight { border-radius: var(--radius-tight); }
+.rounded-mark  { border-radius: var(--radius-mark); }
+.rounded-panel { border-radius: var(--radius-panel); }
+.shadow-card   { box-shadow: var(--shadow-card); }
