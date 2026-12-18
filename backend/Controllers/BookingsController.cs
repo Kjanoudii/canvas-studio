@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using CanvasStudio.Data;
 using CanvasStudio.Models;
+using CanvasStudio.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ namespace CanvasStudio.Controllers;
 
 [ApiController]
 [Route("api/bookings")]
-public class BookingsController(AppDbContext db) : ControllerBase
+public class BookingsController(AppDbContext db, InvoiceService invoices) : ControllerBase
 {
     public record CreateBookingRequest(
         int SessionId, string GuestName, string GuestEmail, string? GuestPhone, int Quantity);
@@ -104,6 +105,18 @@ public class BookingsController(AppDbContext db) : ControllerBase
             .FirstOrDefaultAsync(b => b.Id == id);
         if (b is null) return NotFound();
         return Ok(b);
+    }
+
+    [HttpGet("{id:int}/invoice")]
+    [Authorize(Roles = "Admin,Manager,Employee")]
+    public async Task<IActionResult> Invoice(int id)
+    {
+        var b = await db.Bookings
+            .Include(b => b.Session).ThenInclude(s => s.Workshop)
+            .FirstOrDefaultAsync(b => b.Id == id);
+        if (b is null) return NotFound();
+        var pdf = invoices.GenerateBookingInvoice(b, b.Session, b.Session.Workshop);
+        return File(pdf, "application/pdf", $"booking-{b.Id:D6}.pdf");
     }
 
     public record UpdateStatusRequest(BookingStatus Status);

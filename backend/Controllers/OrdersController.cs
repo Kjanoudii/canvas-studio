@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using CanvasStudio.Data;
 using CanvasStudio.Models;
+using CanvasStudio.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ namespace CanvasStudio.Controllers;
 
 [ApiController]
 [Route("api/orders")]
-public class OrdersController(AppDbContext db) : ControllerBase
+public class OrdersController(AppDbContext db, InvoiceService invoices) : ControllerBase
 {
     public record CartItem(int ProductId, int Quantity);
     public record CreateOrderRequest(
@@ -145,6 +146,17 @@ public class OrdersController(AppDbContext db) : ControllerBase
         o.UpdatedAt = DateTime.UtcNow;
         await db.SaveChangesAsync();
         return Ok(new { o.Id, o.Status });
+    }
+
+    [HttpGet("{id:int}/invoice")]
+    [Authorize(Roles = "Admin,Manager,Employee")]
+    public async Task<IActionResult> Invoice(int id)
+    {
+        var o = await db.Orders.Include(o => o.Items).ThenInclude(i => i.Product)
+            .FirstOrDefaultAsync(o => o.Id == id);
+        if (o is null) return NotFound();
+        var pdf = invoices.GenerateOrderInvoice(o);
+        return File(pdf, "application/pdf", $"order-{o.OrderNumber}.pdf");
     }
 
     public record UpdateOrderStatusRequest(OrderStatus Status);

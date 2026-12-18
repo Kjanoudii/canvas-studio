@@ -34,6 +34,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<CanvasStudio.Services.TokenService>();
 builder.Services.AddScoped<CanvasStudio.Services.PaymentService>();
+builder.Services.AddScoped<CanvasStudio.Services.EmailService>();
+builder.Services.AddSingleton<CanvasStudio.Services.InvoiceService>();
 builder.Services.AddHttpClient();
 
 builder.Services.AddCors(opt =>
