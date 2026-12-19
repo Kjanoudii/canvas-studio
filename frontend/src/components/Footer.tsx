@@ -15,6 +15,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             {[
               { href: "/workshops", label: "Workshops" },
+              { href: "/walk-ins", label: "Walk-ins" },
               { href: "/shop", label: "Shop" },
               { href: "/private-events", label: "Private Events" },
               { href: "/about", label: "About" },
