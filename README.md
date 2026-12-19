@@ -64,7 +64,7 @@ This starts the database, runs all migrations automatically, and starts both the
 ### 3. Seed demo data
 
 ```bash
-docker compose exec backend dotnet run --project seed
+docker compose exec backend dotnet Canvas Studio.dll --seed
 ```
 
 This creates:
