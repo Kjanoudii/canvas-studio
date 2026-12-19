@@ -37,11 +37,13 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-[var(--color-border)] px-6 py-4 max-w-7xl mx-auto flex justify-between items-center">
+      <div className="border-t border-[var(--color-border)] px-6 py-4 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <p className="text-xs text-[var(--color-text-muted)]">© {new Date().getFullYear()} Canvas Studio</p>
-        <Link href="/admin" className="text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors">
-          Admin
-        </Link>
+        <div className="flex items-center gap-4 text-xs text-[var(--color-text-muted)]">
+          <Link href="/privacy" className="hover:text-[var(--color-text)] transition-colors">Privacy</Link>
+          <Link href="/terms" className="hover:text-[var(--color-text)] transition-colors">Terms</Link>
+          <Link href="/admin" className="hover:text-[var(--color-text)] transition-colors">Admin</Link>
+        </div>
       </div>
     </footer>
   );
